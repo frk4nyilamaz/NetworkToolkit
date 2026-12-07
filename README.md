@@ -1,3 +1,5 @@
+![NetworkToolkit project cover](assets/project-cover.svg)
+
 # NetworkToolkit (Network Diagnostic Tool)
 
 A CLI-based network diagnostic and socket programming learning project developed in Python for the **Network Programming** course. It bundles eight small networking utilities—machine inspection, interface discovery, TCP echo testing, IPv4 conversion, SNTP time comparison, a simple chat tool, socket configuration checks, and log-based error viewing—into a single menu-driven script.

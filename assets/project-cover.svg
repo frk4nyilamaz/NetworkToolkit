@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">NetworkToolkit</title>
+  <desc id="desc">A network diagnostics console charts a signal beside a three-node interface map.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#092025"/>
+      <stop offset="1" stop-color="#17414b"/>
+    </linearGradient>
+    <linearGradient id="signal" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="348" y2="210">
+      <stop stop-color="#78e4eb"/>
+      <stop offset="1" stop-color="#a1edbb"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#a1edbb" stroke-opacity=".11"/>
+    </pattern>
+  </defs>
+  <style>
+    .panel { fill: #092025; fill-opacity: .8; stroke: #a1edbb; stroke-opacity: .65; stroke-width: 1.5; }
+    .focus, .tint { fill: #78e4eb; fill-opacity: .12; stroke: url(#signal); stroke-width: 2; }
+    .tint { stroke-width: 1.3; }
+    .accent, .fine, .subtle { fill: none; stroke-width: 2; }
+    .accent { stroke: url(#signal); }
+    .fine { stroke: #a1edbb; stroke-opacity: .85; stroke-width: 1.6; }
+    .subtle { stroke: #a1edbb; stroke-opacity: .35; stroke-width: 1.5; }
+    .dot { fill: #78e4eb; }
+  </style>
+
+  <rect width="960" height="260" rx="22" fill="url(#background)"/>
+  <rect x="460" width="500" height="260" rx="22" fill="url(#grid)"/>
+  <rect x=".5" y=".5" width="959" height="259" rx="21.5" fill="none" stroke="#a1edbb" stroke-opacity=".25"/>
+
+  <path d="M72 70h48" stroke="#78e4eb" stroke-width="3" stroke-linecap="round"/>
+  <g id="typography" font-family="Segoe UI, system-ui, sans-serif">
+    <text fill="#f3f7ff" font-size="62" font-weight="700" letter-spacing="-1.6">
+      <tspan x="68" y="151">NetworkToolkit</tspan>
+    </text>
+    <text x="72" y="194" fill="#a1edbb" font-size="16" font-weight="600" letter-spacing="1.8">PYTHON / SOCKET / PSUTIL</text>
+  </g>
+
+  <g id="illustration" transform="translate(552)" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="panel" x="12" y="71" width="182" height="120" rx="13"/>
+    <path class="subtle" d="M12 95h182m-157 68h134 M36 108v54m33-54v54m34-54v54m34-54v54m34-54v54"/>
+    <circle class="dot" cx="28" cy="83" r="2.6"/><circle class="dot" cx="40" cy="83" r="2.6"/><circle class="dot" cx="52" cy="83" r="2.6"/>
+    <path class="accent" d="M36 148h19l10-15 10 12 14-24 17 39 15-27 12 10h17l10-14 12 8"/>
+    <path class="accent" d="M194 132h49m38 0h23m-42-20V92m0 60v22"/>
+    <rect class="focus" x="243" y="112" width="38" height="40" rx="8"/>
+    <rect class="panel" x="241" y="63" width="42" height="29" rx="7"/>
+    <rect class="panel" x="304" y="118" width="42" height="29" rx="7"/>
+    <rect class="panel" x="241" y="174" width="42" height="29" rx="7"/>
+    <circle class="dot" cx="262" cy="132" r="4"/><circle class="dot" cx="262" cy="77" r="3"/><circle class="dot" cx="325" cy="132" r="3"/><circle class="dot" cx="262" cy="188" r="3"/>
+  </g>
+</svg>
