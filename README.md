@@ -1,117 +1,83 @@
-Network Diagnostic and Tool Package Project
+# NetworkToolkit (Network Diagnostic Tool)
 
-## Purpose 
-    This project is developed for Network Diagnostic for Network Programming lecture.
-I have gained hands-on experience on a basic socket programming, network diagnostics, time synchronization, and error management.
-In this project small applications (such as machine information extraction, echo testing, SNTP client, socket settings, and error management), which are developed separately, are integreated to create a comprehensive network diagnostic tool
+A CLI-based network diagnostic and socket programming learning project developed in Python for the **Network Programming** course. It bundles eight small networking utilities—machine inspection, interface discovery, TCP echo testing, IPv4 conversion, SNTP time comparison, a simple chat tool, socket configuration checks, and log-based error viewing—into a single menu-driven script.
 
-## What is inside 
- **Machine Info**: Hostname, IP, network interfaces
- **Echo Test**: Basic Server-client connection test.
- **IP Converter**: Converting ipV4 to binary.
- **SNTP Time**: Comparing the local time with the time that is taken from internet.
- **Chat**: Server-client messaging, simple chat.
- **Socket Settings**: Timeout, buffer, blocking setting.
- **Error COntrol**: Logging the errors.
+---
 
-## Requirements
- **Python** You need to have 3.6+ if do not have download link: (https://www.python.org/downloads/)
- **Libs** psuitl,socket, subprocess, time, sys, struct, random
- **Operating System** Windows 
+## Purpose
 
-# How to Run 
-    -> download the project,
-    -> go to the directory of the project "cd ..."
-    -> open a terminal on the directory 
-    -> install required library:
-        pip install psutil
-    -> type "python main.py"
+This project was created to practice core networking concepts in Python, including TCP/UDP socket communication, binary data packing/unpacking, SNTP time queries, and basic diagnostic logging.
 
-# The Main Menu looks like this:
-    Network Diagnostic Tool
-    Choose required job to do:
-    1. Local Machine Info
-    2. Network Interfaces
-    3. Echo Test
-    4. IP Address Converter
-    5. SNTP Time Sync
-    6. Simple Chat Module
-    7. Socket Settings
-    8. Error Management
-    9. Exit
-    Enter your choice:
+---
 
-    Here program wants you to do a choise between 1-9
-    1 and 2 work in a straightforward way
-    3rd option runs a server in a separate terminal and tests connectivity with a client.
-    4th option requires an input from user to find the provided IP address's hexadecimal fomrat.
-    5th Option copmares the local hour and the time from internet and tells how good is the machine time 
-    6th option is a simple chat module. To run this you have to pen a new terminal and on first terminal choose wheter 'c' as Client or 's' for Server, on the other terminal you have to choose the other one. In the end from Client terminal type your message and you will see the message from the Server terminal vise versa.
-    7th option provides the settings about the whole project.
-    8th option checks the recent errors that happened during the program, especially from the Echo Test. It reads the log file created by other modules and shows the last few errors (like connection problems or timeouts). If no log file exists yet, it tells you to run other options first.
-    And for last 9th option kills the program
+## Modules
 
-# Modules
-    1.Local Machine Info:
-        - Returns Hostname and IP 
-        - Log file : network_diagnostc_log.txt
-    2.Network Interface:
-        - Network Interfaces like MAC, IP
-        - Log file : network_diagnostc_log.txt
-    3.Echo Test:
-        - Tests connection with a server and client
-        - Sends a message as "Test Message" and checks if it comes back truly.
-        - Log file: network_diagnostic_log.txt
-    4. IP Address Converter:
-        - Takes an IP from user and turns it into binary and hex format
-        - Log file: network_diagnostic_log.txt
-    5. SNTP Time Sync:
-        - Seeks time from the internet and compares it to local machine's
-        - Tells if clock off
-        - Log file: network_diagnostic_log.txt
-    6. Simple Chat:
-        - Lets you chat between server and client
-        - Pick 's' for server or 'c' for client on two terminals
-        - Log file: chat_<random_id>.txt
-    7. Socket Settings:
-        - Shows timeout (10s) and buffer size (2048 bytes)
-        - Tests on non-blocking mode
-        - Log file: network_diagnostic_log.txt
-    8. Error Management:
-        - Looks at recent errors from the log fike
-        - Shows last few errors
-        - Log file: network_diagnostic_log.txt
+1. **Local Machine Info (`local_machine_info`)**
+   - Retrieves and logs the local machine's hostname and IPv4 address using `socket.gethostname()` and `socket.gethostbyname()`.
+2. **Network Interfaces (`get_network_interfaces`)**
+   - Enumerates local network interfaces and logs their IPv4, IPv6, and MAC addresses using `psutil.net_if_addrs()`.
+3. **Echo Test (`run_echo_test_subprocess` / `echo_test_Server` / `echo_Client`)**
+   - Launches a TCP echo server on `localhost:12345` in a new Windows Command Prompt (`main.py --server`), waits 5 seconds, connects as a client, sends `"Test Message"`, and verifies that the echoed response matches.
+4. **IP Address Converter (`ipv4_Converter`)**
+   - Accepts an IPv4 address from user input, converts it to packed 32-bit binary (`socket.inet_aton`) and hexadecimal format, and unpacks it back (`socket.inet_ntoa`).
+5. **SNTP Time Sync (`sntp_time_sync`)**
+   - Queries `pool.ntp.org` over UDP port `123` using SNTP, compares the returned timestamp with local system time, and reports the time difference.
+6. **Simple Chat Module (`run_simple_chat`)**
+   - Provides a turn-based TCP chat on `localhost:12346` between a server (`s`) and a client (`c`) started in separate terminals. Messages are saved to `chat_<random_id>.txt`.
+7. **Socket Settings (`socket_settings`)**
+   - Displays the configured `TIMEOUT` (`10` seconds) and `BUFFER_SIZE` (`2048` bytes), and tests `setblocking(False)` / `settimeout(TIMEOUT)` on a temporary socket.
+8. **Error Management (`error_management`)**
+   - Reads `network_diagnostic_log.txt` and displays up to the last 5 log lines containing `"Error"`.
 
-# Settings
-    - Timeout: 10 second (TIMEOUT)
-    - Buffer: 2048 byte (BUFFER_SIZE)
-    - Log: network_diagnostic_log.txt
+---
 
+## Installation
 
-# Example
-    Echo Test
-    1. Server: 3, s
-    2. Client (terminal): 3, c
-    3. Check log file.
+### Requirements
+- Python 3.6+
+- `psutil`
 
-    Chat
-    1. Server: 6, s
-    2. Client: 6, c
-    3. start messaging, see the log from chat_<id>.txt
+### Setup
 
-# Files:
-    - network_diagnostic_log.txt: General logs, based on SNTP time.
-    - chat_<random_id>.txt: Chat logs.
+```bash
+pip install -r requirements.txt
+```
 
-# Notes
-    - For 6th oprion Server AND Client has to be in the same Network.
-    - If SNTP fails local time returns.
+---
 
-Prepared by Furkan Yılmaz
-Student No: 210101152
-Date :      19/03/2025 
+## Usage
 
-University of Adana Alparslan Türkeş Science and Technology
-Computer Science Major 
+Run the interactive menu from the project directory:
 
-License: For educationla purpose only
+```bash
+python main.py
+```
+
+Select an option from `1` to `9`:
+
+- **Option 3 (Echo Test):** Automatically spawns a separate server window (`--server`) and runs the client test. Close the server terminal manually after the test completes.
+- **Option 6 (Simple Chat Module):** Open two terminals, run `python main.py` in both, choose `6`, then enter `s` in one terminal (server) and `c` in the other (client). Type `exit` or press Enter on an empty line to end the chat.
+
+### Generated Files
+- `network_diagnostic_log.txt` — General diagnostic logs with timestamps.
+- `chat_<random_id>.txt` — Saved transcripts from Simple Chat sessions.
+
+---
+
+## Platform Dependencies & Limitations
+
+- **Windows Dependency (Module 3):** `run_echo_test_subprocess()` uses Windows-specific `start "" cmd /k` via `subprocess.Popen(..., shell=True)`, so Option 3 is intended for Windows. Other modules use cross-platform Python standard library and `psutil` APIs.
+- **Turn-Based Chat (Module 6):** `simple_chat_server()` and `simple_chat_client()` use synchronous, blocking `input()` and `recv()` calls, meaning participants must alternate turns strictly.
+- **Socket Timeout:** Both `TIMEOUT = 10` seconds and `BUFFER_SIZE = 2048` bytes are fixed constants; idle connections or slow responses exceeding 10 seconds will time out.
+- **SNTP Fallback & Latency:** `get_sntp_time()` queries `pool.ntp.org:123` on each `log_message()` call and falls back to local `time.time()` if the NTP server is unreachable.
+- **Socket Settings Check (Module 7):** `socket_settings()` tests `setblocking(False)` followed immediately by `settimeout(TIMEOUT)` on a temporary socket (which resets the socket to a 10-second timeout) and does not alter global runtime settings.
+
+---
+
+## Project Info
+
+- **Author:** Furkan Yılmaz
+- **University:** Adana Alparslan Türkeş Science and Technology University (Computer Science)
+- **Course:** Network Programming
+- **Date:** March 2025 (`19/03/2025`)
+- **License:** For educational purposes only

@@ -4,6 +4,7 @@ from binascii import hexlify  # convert etme işlemi için
 import subprocess
 import time
 import sys
+import os
 import struct  # SNTP için binary veriyi çözmek için
 import random  # Rastgele ID için
 
@@ -148,8 +149,9 @@ def ipv4_Converter():
 def run_echo_test_subprocess():
     host = "localhost"
     port = 12345
-    subprocess.Popen(['start', 'cmd', '/k', r'C:\Users\furka\AppData\Local\Programs\Python\Python310\python.exe', r'C:\Users\furka\OneDrive\Belgeler\3.Sınıf\Network Programming\Project\main.py', '--server'], 
-                     shell=True)
+    script_path = os.path.abspath(__file__)
+    cmd = subprocess.list2cmdline([sys.executable, script_path, '--server'])
+    subprocess.Popen(f'start "" cmd /k "{cmd}"', shell=True)
     log_message("Waiting for server to start...")
     time.sleep(5)
     echo_Client(host, port)
